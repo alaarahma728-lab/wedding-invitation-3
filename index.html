@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة فرح</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#2f3d33;--card:#fbf7ef;--ink:#2f3d33;--gold:#a9853f;--soft:#efe7d6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px 14px;
+       background:radial-gradient(circle at 50% 0,#46584b,var(--bg) 70%);font-family:'Tajawal',Tahoma,sans-serif;color:var(--ink)}
+  .card{width:100%;max-width:430px;background:var(--card);border-radius:220px 220px 18px 18px;padding:12px;
+        box-shadow:0 20px 50px #0006;animation:up 1s ease both}
+  .inner{border:1.5px solid var(--gold);border-radius:210px 210px 12px 12px;padding:72px 22px 34px;text-align:center}
+  .bism{font-family:'Aref Ruqaa',serif;color:var(--gold);font-size:1.15rem}
+  .lead{margin:20px 0 10px;font-weight:300;line-height:1.9}
+  h1{font-family:'Aref Ruqaa',serif;font-size:2.6rem;line-height:1.5;overflow-wrap:anywhere}
+  .and{display:block;color:var(--gold);font-size:1.7rem}
+  .line{width:90px;height:1px;background:var(--gold);margin:22px auto;position:relative}
+  .line::after{content:"";position:absolute;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);top:-4px;left:40px}
+  .info p{line-height:2}
+  .info strong{font-size:1.15rem}
+  .count{display:flex;justify-content:center;gap:8px;margin-top:22px}
+  .count div{background:var(--soft);border-radius:10px;padding:10px 0;width:68px}
+  .count b{display:block;font-size:1.4rem}
+  .count span{font-size:.8rem}
+  .btn{display:inline-block;margin-top:24px;background:var(--ink);color:var(--card);text-decoration:none;padding:12px 30px;border-radius:40px}
+  .end{margin-top:24px;font-family:'Aref Ruqaa',serif;color:var(--gold);font-size:1.25rem}
+  #cover{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+         background:radial-gradient(circle at 50% 30%,#46584b,#222d26);cursor:pointer;border:0;width:100%;font:inherit;color:var(--card);transition:opacity .8s .7s,visibility 0s 1.5s}
+  .env{position:relative;width:min(300px,82vw);height:200px;background:#e9dfc9;border-radius:8px;box-shadow:0 18px 40px #0007;perspective:700px}
+  .env::after{content:"";position:absolute;inset:0;background:#f3ebda;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:8px}
+  .flap{position:absolute;inset:0 0 auto 0;height:118px;background:#ddd0b3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:2}
+  .seal{position:absolute;z-index:3;top:84px;left:calc(50% - 32px);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d3b165,#8c6a28);
+        display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;box-shadow:0 4px 10px #0005;animation:pulse 1.6s infinite;transition:opacity .3s}
+  .opened .flap{transform:rotateX(180deg)} .opened .seal{opacity:0}
+  #cover.opened{opacity:0;visibility:hidden}
+  #sound{position:fixed;z-index:11;bottom:16px;left:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--card);font-size:1.3rem;cursor:pointer}
+  .petal{position:fixed;top:-20px;width:12px;height:16px;border-radius:80% 0 80% 0;pointer-events:none;z-index:5;animation:fall linear forwards}
+  .program{list-style:none;margin-top:6px;line-height:2.2}
+  .program b{color:var(--gold);margin-left:8px}
+  .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-top:12px}
+  @keyframes pulse{50%{transform:scale(1.1)}}
+  @keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
+  [hidden]{display:none!important}
+  @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<button id="cover" type="button">
+  <div class="env"><div class="flap"></div><div class="seal">♥</div></div>
+  <span>دوس على الظرف لفتح الدعوة</span>
+</button>
+<button id="sound" type="button" aria-label="تشغيل أو إيقاف الصوت" hidden>🔊</button>
+
+<main class="card"><div class="inner">
+  <p class="bism">بسم الله الرحمن الرحيم</p>
+  <p class="lead">بكل الحب والفرحة<br>ندعوكم لمشاركتنا حفل زفاف</p>
+  <h1><span id="groom"></span><span class="and">و</span><span id="bride"></span></h1>
+  <div class="line"></div>
+  <div class="info">
+    <p><strong id="day"></strong></p>
+    <p id="time"></p>
+    <p id="place"></p>
+  </div>
+  <div class="count" id="count" hidden>
+    <div><b id="d"></b><span>يوم</span></div>
+    <div><b id="h"></b><span>ساعة</span></div>
+    <div><b id="m"></b><span>دقيقة</span></div>
+    <div><b id="s"></b><span>ثانية</span></div>
+  </div>
+  <div class="line"></div>
+  <ul class="program">
+    <li><b>٧:٠٠</b>استقبال الضيوف</li>
+    <li><b>٨:٠٠</b>الزفة</li>
+    <li><b>٩:٣٠</b>العشاء</li>
+  </ul>
+  <a class="btn" id="map" target="_blank" rel="noopener" hidden>موقع القاعة على الخريطة</a><br>
+  <a class="btn alt" id="wish" target="_blank" rel="noopener">ابعت تهنئة على واتساب</a>
+  <p class="end">وجودكم يكمل فرحتنا</p>
+</div></main>
+
+<script>
+// ====== غيري البيانات هنا بس ======
+const info = {
+  groom: "أحمد",
+  bride: "سارة",
+  date:  "2027-03-18T19:00",
+  place: "قاعة اللؤلؤة - القاهرة",
+  map:   "",            // لينك Google Maps الخاص بالقاعة
+  song:  ""             // لو عندك أغنية: ارفعيها جنب الملف واكتبي اسمها، مثال "song.mp3"
+};
+// ===================================
+const $ = id => document.getElementById(id);
+$("groom").textContent = info.groom;
+$("bride").textContent = info.bride;
+$("place").textContent = info.place;
+document.title = "دعوة فرح " + info.groom + " و " + info.bride;
+$("map").href = info.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(info.place);
+$("map").hidden = false;
+$("wish").href = "https://wa.me/?text=" + encodeURIComponent("ألف مبروك " + info.groom + " و " + info.bride + " 💍");
+const when = new Date(info.date);
+if (info.date && !isNaN(when)) {
+  $("day").textContent = when.toLocaleDateString("ar-EG", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  $("time").textContent = "الساعة " + when.toLocaleTimeString("ar-EG", {hour:"numeric", minute:"2-digit"});
+  const tick = () => {
+    const left = when - Date.now();
+    $("count").hidden = left <= 0;
+    if (left <= 0) return;
+    const t = Math.floor(left / 1000);
+    $("d").textContent = Math.floor(t / 86400);
+    $("h").textContent = Math.floor(t / 3600) % 24;
+    $("m").textContent = Math.floor(t / 60) % 60;
+    $("s").textContent = t % 60;
+  };
+  tick(); setInterval(tick, 1000);
+} else {
+  $("day").textContent = "تاريخ الفرح";
+  $("time").textContent = "ميعاد الفرح";
+}
+
+// موسيقى هادية أصلية بتتعزف من الكود، أو ملف الأغنية لو موجود
+let ctx, master, timer, audio, playing = false, step = 0, next = 0;
+const chords = [[60,64,67,72],[57,60,64,69],[53,57,60,65],[55,59,62,67]];
+function note(midi, at, vol, len) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "sine"; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(vol, at + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+  o.connect(g); g.connect(master); o.start(at); o.stop(at + len);
+}
+function schedule() {
+  next = Math.max(next, ctx.currentTime);
+  while (next < ctx.currentTime + 1) {
+    const c = chords[Math.floor(step / 8) % 4], i = step % 8;
+    note(c[[0,1,2,3,2,3,2,1][i]] + 12, next, 0.12, 1.4);
+    if (i === 0) note(c[0] - 12, next, 0.14, 3);
+    next += 0.36; step++;
+  }
+}
+function setSound(on) {
+  playing = on; $("sound").textContent = on ? "🔊" : "🔇";
+  if (info.song) {
+    audio = audio || Object.assign(new Audio(info.song), {loop: true});
+    on ? audio.play().catch(() => {}) : audio.pause();
+    return;
+  }
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.connect(ctx.destination);
+  }
+  clearInterval(timer);
+  if (on) { ctx.resume(); schedule(); timer = setInterval(schedule, 250); }
+  else ctx.suspend();
+}
+function petal() {
+  if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const p = document.createElement("i");
+  p.className = "petal";
+  p.style.left = Math.random() * 90 + "vw";
+  p.style.background = ["#f1c9c4","#f7e3d9","#d8bd7a"][Math.floor(Math.random() * 3)];
+  p.style.animationDuration = 5 + Math.random() * 5 + "s";
+  p.onanimationend = () => p.remove();
+  document.body.appendChild(p);
+}
+const card = document.querySelector(".card");
+card.style.animationPlayState = "paused";
+$("cover").onclick = () => {
+  if ($("cover").classList.contains("opened")) return;
+  $("cover").classList.add("opened");
+  $("sound").hidden = false;
+  setSound(true);
+  setTimeout(() => card.style.animationPlayState = "running", 800);
+  setInterval(petal, 450);
+};
+$("sound").onclick = () => setSound(!playing);
+</script>
+</body>
+</html>
